@@ -13,8 +13,6 @@ class Command(BaseCommand):
                 f"The OIDC issuer URI is currently set to: {config.issuer}"
             )
         new_issuer = input("Enter the new issuer URI:\n").strip()
-        if new_issuer.endswith("/"):
-            new_issuer = new_issuer[:-1]
 
         if new_issuer == "":
             raise CommandError(
