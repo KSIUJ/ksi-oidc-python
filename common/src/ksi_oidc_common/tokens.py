@@ -41,14 +41,12 @@ class Tokens:
             raise ValueError("Missing expires_in in access token response")
         access_expires_at = request_time + timedelta(seconds=access_expires_in)
 
-        refresh_expires_in = response.get("refresh_expires_in", None)
-        if refresh_expires_in is None:
-            raise ValueError("Missing refresh_expires_in in access token response")
+        refresh_expires_in = response.get("refresh_expires_in", access_expires_in)
         refresh_expires_at = request_time + timedelta(seconds=refresh_expires_in)
 
         return Tokens(
             access_token=response["access_token"],
-            refresh_token=response["refresh_token"],
+            refresh_token=response.get("refresh_token", ""),
             id_token=response["id_token_jwt"],
             id_token_claims=response["id_token"],
             access_token_claims=access_token_claims,
