@@ -237,7 +237,7 @@ class OidcClient:
         if configuration.get("issuer") != issuer:
             raise OidcValidationError(
                 f"The issuer returned by the OIDC Provider:\n{configuration.get('issuer')}\n"
-                f"does not match the one configured:\n${issuer}"
+                f"does not match the one configured:\n{issuer}"
             )
         self.provider_configuration = configuration
         self._load_jwks_keys()
